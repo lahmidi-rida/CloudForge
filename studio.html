@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CloudForge · Scaling lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f9;color:#172441;font:14px/1.5 system-ui,sans-serif}
+.wrap{width:min(1210px,94%);margin:auto}
+header{background:#12223e;color:white}
+.bar,.row,.tools,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.row{justify-content:space-between}
+.bar{min-height:72px;padding:14px 0}.brand{font-size:22px;font-weight:750;letter-spacing:-.8px;display:flex;align-items:center;gap:10px}
+.badge{background:#263d5e;color:#bde7ff;padding:6px 13px;border-radius:20px;font-size:12px}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1.3px;margin:0}h2{font-size:17px;margin:0;letter-spacing:-.4px}
+p,small,th,label,footer{color:#556781}p{margin:5px 0 12px}.heading{margin:26px 0 14px}
+button,select{font:inherit;background:white;color:#203656;padding:9px 13px;border:1px solid #cbd5e3;border-radius:9px;cursor:pointer;max-width:100%}
+button:hover{border-color:#3664dc;color:#214fc7}.primary{background:#2659d1;color:white;border-color:#2659d1}.primary:hover{background:#153e9b;color:white}
+.grid,.stats,.hosts{display:grid;gap:14px;margin:15px 0}.grid{grid-template-columns:1.7fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}
+section,.card{border:1px solid #dce2ec;background:white;padding:19px;border-radius:15px;min-width:0;box-shadow:0 3px 9px #16366504}
+.card b{display:block;font-size:27px;letter-spacing:-.7px}.card small{font-size:12px}
+.legend{font-size:12px;color:#465b79;margin-top:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+#plot{display:block;width:100%;margin:10px 0}
+input[type=range]{flex:1;min-width:70px;accent-color:#2659d1}
+.hosts{grid-template-columns:1fr 1fr;gap:10px}.host{background:#f4f7fb;border:1px solid #dfe6ef;padding:11px;border-radius:10px}
+.host.off{background:#fff2ec;color:#ab3d1e}.slot{font:12px/1.6 monospace;border-radius:5px;margin-top:6px;padding:4px 8px;background:#e7ecf3;color:#52647e}
+.ready{color:#096958;background:#d5f3e8}.pending{color:#8b4c05;background:#fff0ca}
+#events{display:flex;gap:7px;overflow:auto;padding:10px 0 4px}#events button{white-space:nowrap;font-size:12px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:11px 9px;border-bottom:1px solid #e3e7ef}th{font-size:12px}tr.selected{background:#edf3ff}
+#explain{margin:12px 0 0;font-size:13px}#live{margin:16px 0}footer{padding:10px 0 30px;font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.card,section{padding:13px}.card b{font-size:22px}.tools{gap:7px}button,select{font-size:13px;padding:8px}.bar{min-height:60px}.slot{font-size:11px}}
+</style></head>
+<body><header><div class="wrap bar"><div class="brand"><svg width="39" height="34" viewBox="0 0 40 34" fill="none" stroke="#7bd8ff" stroke-width="2.6"><path d="M4 11 20 3 36 11 20 19Z M4 18 20 26 36 18 M4 25 20 33 36 25"/></svg>CloudForge</div><span class="badge">Infrastructure lab · Simulation</span></div></header>
+<main class="wrap">
+<div class="row heading"><div><h1>Scaling under pressure</h1><p>Compare how three policies handle the same 80 ticks of demand.</p></div>
+<div class="tools"><select id="scenario" aria-label="Scenario"></select><select id="policy" aria-label="Policy"></select><button id="export">Export CSV ↓</button></div></div>
+<div class="stats" id="stats"></div>
+<div class="grid"><section>
+<div class="row"><h2>Demand and capacity</h2><small>Requests per tick</small></div>
+<div class="legend"><span><i style="background:#2356d6"></i>Demand</span><span><i style="background:#008b77"></i>Ready capacity</span><span><i style="background:#ed7950"></i>Dropped</span></div>
+<svg id="plot" viewBox="0 0 650 230" role="img" aria-label="Demand, ready capacity and dropped requests over 80 ticks"></svg>
+<div class="tools"><button class="primary" id="play">Play</button><input id="time" type="range" min="0" max="79" value="18" aria-label="Simulation tick"><b id="tick"></b></div>
+<p id="reading"></p><small>Jump to an event</small><div id="events"></div>
+</section>
+<section><div class="row"><h2>Host placement</h2><span id="stable"></span></div>
+<div class="hosts" id="hosts"></div><small id="pods"></small><p>Green slots are ready. Amber slots are waiting for readiness. Each ready pod can serve 100 requests per tick.</p></section></div>
+<section><div class="row"><h2>Policy comparison</h2><small>Full scenario · includes cold start</small></div>
+<div class="scroll"><table><thead><tr><th>Policy</th><th>Served</th><th>Dropped</th><th>Service rate</th><th>Pod-ticks</th><th>Utilization</th><th>Loss ticks</th></tr></thead><tbody id="table"></tbody></table></div>
+<p id="explain">Scheduled scaling knows the next two ticks of demand. A pod-tick counts one allocated pod for one tick, including startup. Utilization divides served requests by nominal allocated capacity.</p></section>
+<section><div class="row"><h2>What if the forecast is wrong?</h2>
+<label>Timing <select id="lag"><option value="-6">6 ticks early</option><option value="-3">3 early</option><option value="0">On time</option><option value="3">3 late</option><option selected value="6">6 ticks late</option></select></label>
+<label>Demand estimate <select id="size"><option value="70">70%</option><option selected value="100">100%</option><option value="130">130%</option></select></label></div>
+<p>Independent traffic burst replay over 80 ticks. The fallback keeps enough capacity for the highest demand observed over the last four ticks.</p>
+<strong id="trade"></strong>
+<svg id="forecastChart" role="img" aria-label="Actual load, planned load and dropped requests per tick" style="width:100%;height:auto" viewBox="-48 0 848 216"></svg>
+<div class="row"><b style="color:#214969">Demand</b><b style="color:#7854ac">Forecast</b><b style="color:#b04a25">Drops · scheduled</b><b style="color:#08705e">Drops · fallback</b></div>
+<p id="counts"></p>
+<div style="background:#132946;border-radius:12px;padding:18px;color:white">
+<div class="row"><b>Capacity cost simulator</b><button id="saveForecast">Download all 15 cases</button></div>
+<div class="row"><label style="color:#d6e9fb" for="price">Cost per pod-tick in dropped requests</label><input id="price" type="range" min="0" max="100" value="2"><output id="priceValue">2</output></div>
+<div class="row" style="margin-top:12px"><strong id="decision" aria-live="polite"></strong><span id="equilibrium"></span></div>
+<div id="costs" style="color:#bcd9ee;margin-top:8px"></div>
+</div></section>
+<section id="live"><div class="row"><h2>Local HTTP service</h2><span class="badge" id="status">Offline report</span></div><p id="metrics">Run service.py and open the local dashboard to see measured request counts and processing times.</p>
+<button id="work" hidden>Send 20 sample requests</button></section>
+<footer>Simulation and local HTTP measurements are independent. The simulator does not change real infrastructure.</footer>
+</main><script>const experiments=/*DATA*/;</script><script>/*APP*/</script></body></html>

@@ -1,0 +1,130 @@
+{
+  "Traffic burst": [
+    {
+      "policy": "Reactive",
+      "demand": 23480,
+      "served": 21660,
+      "lost": 1820,
+      "rate": 0.9224872231686542,
+      "units": 350,
+      "utilization": 0.6188571428571429,
+      "shortfall": 6
+    },
+    {
+      "policy": "Fixed six",
+      "demand": 23480,
+      "served": 21740,
+      "lost": 1740,
+      "rate": 0.9258943781942078,
+      "units": 480,
+      "utilization": 0.4529166666666667,
+      "shortfall": 17
+    },
+    {
+      "policy": "Scheduled",
+      "demand": 23480,
+      "served": 23240,
+      "lost": 240,
+      "rate": 0.989778534923339,
+      "units": 376,
+      "utilization": 0.6180851063829788,
+      "shortfall": 2
+    }
+  ],
+  "Host failure": [
+    {
+      "policy": "Reactive",
+      "demand": 44000,
+      "served": 42600,
+      "lost": 1400,
+      "rate": 0.9681818181818181,
+      "units": 606,
+      "utilization": 0.7029702970297029,
+      "shortfall": 4
+    },
+    {
+      "policy": "Fixed six",
+      "demand": 44000,
+      "served": 42200,
+      "lost": 1800,
+      "rate": 0.9590909090909091,
+      "units": 480,
+      "utilization": 0.8791666666666667,
+      "shortfall": 4
+    },
+    {
+      "policy": "Scheduled",
+      "demand": 44000,
+      "served": 42600,
+      "lost": 1400,
+      "rate": 0.9681818181818181,
+      "units": 606,
+      "utilization": 0.7029702970297029,
+      "shortfall": 4
+    }
+  ],
+  "Failed rollout": [
+    {
+      "policy": "Reactive",
+      "demand": 24000,
+      "served": 23400,
+      "lost": 600,
+      "rate": 0.975,
+      "units": 415,
+      "utilization": 0.563855421686747,
+      "shortfall": 2
+    },
+    {
+      "policy": "Fixed six",
+      "demand": 24000,
+      "served": 23400,
+      "lost": 600,
+      "rate": 0.975,
+      "units": 497,
+      "utilization": 0.4708249496981891,
+      "shortfall": 2
+    },
+    {
+      "policy": "Scheduled",
+      "demand": 24000,
+      "served": 23400,
+      "lost": 600,
+      "rate": 0.975,
+      "units": 415,
+      "utilization": 0.563855421686747,
+      "shortfall": 2
+    }
+  ],
+  "Capacity ceiling": [
+    {
+      "policy": "Reactive",
+      "demand": 62180,
+      "served": 51520,
+      "lost": 10660,
+      "rate": 0.8285622386619492,
+      "units": 592,
+      "utilization": 0.8702702702702703,
+      "shortfall": 36
+    },
+    {
+      "policy": "Fixed six",
+      "demand": 62180,
+      "served": 32720,
+      "lost": 29460,
+      "rate": 0.5262142167899646,
+      "units": 480,
+      "utilization": 0.6816666666666666,
+      "shortfall": 36
+    },
+    {
+      "policy": "Scheduled",
+      "demand": 62180,
+      "served": 53120,
+      "lost": 9060,
+      "rate": 0.8542939852042457,
+      "units": 608,
+      "utilization": 0.8736842105263158,
+      "shortfall": 36
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "requests": 120,
+  "workers": 4,
+  "wall_seconds": 0.2027,
+  "median_ms": 3.95,
+  "p95_ms": 7.517,
+  "platform": "Linux",
+  "python": "3.12.16",
+  "server_p95_ms": 0.465
+}
